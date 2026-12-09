@@ -1,0 +1,6 @@
+{
+  "name": "Chat with Your Workshop Notes",
+  "description": "AI-powered RAG-based question answering and personalized learning platform for workshop PDFs, flashcards, quizzes, and weak-topic analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

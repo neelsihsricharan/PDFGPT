@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: notesphere
+      POSTGRES_PASSWORD: notesphere_dev_password
+      POSTGRES_DB: notesphere
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg://notesphere:notesphere_dev_password@postgres:5432/notesphere
+      SECRET_KEY: ${SECRET_KEY:-replace-with-secure-production-secret-key}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      UPLOAD_DIR: /app/data/uploads
+      CHROMA_DIR: /app/data/chroma
+    volumes:
+      - backend_data:/app/data
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+  backend_data:

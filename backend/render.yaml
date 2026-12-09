@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: workshop-notes-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: notesphere-data
+      mountPath: /opt/render/project/src/backend/data
+      sizeGB: 2
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+      - key: UPLOAD_DIR
+        value: /opt/render/project/src/backend/data/uploads
+      - key: FAISS_DIR
+        value: /opt/render/project/src/backend/data/faiss
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
