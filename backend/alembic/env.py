@@ -1,10 +1,17 @@
 from logging.config import fileConfig
+import sys
+from pathlib import Path
+
 from alembic import context
 from sqlalchemy import engine_from_config, pool
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
 from app.config import get_settings
 from app.database import Base
 import app.models  # noqa: F401
-
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
